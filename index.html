@@ -175,6 +175,21 @@
     .link-muted { color: var(--muted); font-size: 0.8rem; cursor: default; }
     .link-muted:hover { text-decoration: none; }
 
+    .thumb-badge {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(21, 21, 21, 0.78);
+      color: #fff;
+      font-size: 0.7rem;
+    }
+    .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .gallery figure { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    .gallery img { width: 100%; height: auto; }
+    .gallery figcaption { font-size: 0.75rem; color: var(--muted); padding: 6px 8px; }
+
     /* Drawn thumbnails */
     .mock { position: absolute; inset: 0; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
     .mock-bar { display: flex; gap: 6px; align-items: center; }
@@ -377,13 +392,9 @@
           </article>
 
           <article class="card">
-            <div class="thumb" aria-hidden="true">
-              <div class="flow">
-                <div class="flow-step">PR<small>Request</small></div><span class="flow-arrow">→</span>
-                <div class="flow-step">PO<small>Order</small></div><span class="flow-arrow">→</span>
-                <div class="flow-step">PPK<small>Payment</small></div><span class="flow-arrow">→</span>
-                <div class="flow-step">LPPB<small>Receipt</small></div>
-              </div>
+            <div class="thumb">
+              <img src="inka-tracking.jpg" alt="Purchase request tracking detail with a red countdown showing days left before each item's deadline" width="1280" height="800" loading="lazy" />
+              <span class="thumb-badge">Local demo · dummy data</span>
             </div>
             <div class="card-body">
               <span class="card-kicker">Internship · PT INKA (Persero) · 2023</span>
@@ -496,7 +507,14 @@
           "Added a PR tracking page and a countdown that shows how long each request has before its deadline.",
           "Created finance views for vouchers, payment approval (PPK), and approved purchase orders, plus print-ready PR, PO, SPPH, LPPB, and delivery note documents."
         ],
-        outcome: "47 commits between August and December 2023 in a 5-person team; requests can be followed from submission to goods receipt."
+        outcome: "47 commits between August and December 2023 in a 5-person team; requests can be followed from submission to goods receipt.",
+        note: "Screens below are from a local run of the team's code with dummy data, not the company's real records.",
+        images: [
+          ["inka-pr.jpg", "Purchase Request list"],
+          ["inka-po.jpg", "Purchase Order list"],
+          ["inka-tracking.jpg", "PR tracking with deadline countdown"],
+          ["inka-ppk.jpg", "Payment request (PPK) print form"]
+        ]
       }
     };
 
@@ -511,7 +529,8 @@
       modalContent.innerHTML = `
         <div><h4>Problem</h4><p>${data.problem}</p></div>
         <div><h4>What I built</h4><ul>${data.solution.map((item) => `<li>${item}</li>`).join("")}</ul></div>
-        <div><h4>Outcome</h4><p>${data.outcome}</p></div>`;
+        <div><h4>Outcome</h4><p>${data.outcome}</p></div>
+        ${data.images ? `<div><h4>Screens</h4><p style="font-size:0.8rem;color:var(--muted);margin-bottom:10px">${data.note}</p><div class="gallery">${data.images.map(([src, cap]) => `<figure><img src="${src}" alt="${cap}" loading="lazy" /><figcaption>${cap}</figcaption></figure>`).join("")}</div></div>` : ""}`;
       modal.showModal();
     }
 
