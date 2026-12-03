@@ -96,12 +96,7 @@
       border-radius: 50%;
       background: var(--surface-alt);
       border: 1px solid var(--line);
-      display: grid;
-      place-items: center;
-      font-size: 3rem;
-      font-weight: 700;
-      letter-spacing: -0.04em;
-      color: #8A877E;
+      object-fit: cover;
     }
     .status {
       display: inline-flex;
@@ -253,7 +248,7 @@
     @media (max-width: 860px) {
       .hero { grid-template-columns: 1fr; gap: 32px; padding: 56px 0 40px; }
       .hero-side { order: -1; align-items: flex-start; flex-direction: row; }
-      .avatar { width: 88px; height: 88px; font-size: 1.6rem; }
+      .avatar { width: 88px; height: 88px; }
       .projects { grid-template-columns: 1fr; }
       .bottom { grid-template-columns: 1fr; gap: 36px; }
       .nav-links { display: none; }
@@ -290,7 +285,7 @@
           </div>
         </div>
         <div class="hero-side">
-          <div class="avatar" aria-hidden="true">MR</div>
+          <img class="avatar" src="avatar.jpg" alt="Muhamad Raihan" width="180" height="180" />
           <span class="status">Open to front-end roles</span>
         </div>
       </section>
