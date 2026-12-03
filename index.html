@@ -708,6 +708,9 @@
             <button class="btn btn-primary" type="button" onclick="openCaseStudy('kol')">Read Architecture Brief</button>
             <span class="private-badge" title="Source code is kept private because it holds company workflows">Private repository (company internal)</span>
           </div>
+          <figure class="project-image" style="aspect-ratio: 1660 / 966;">
+            <img src="kol-dashboard.jpg" alt="KOL and Affiliate system dashboard with sidebar navigation, summary cards, and KOL versus affiliate comparison table; business figures blurred" loading="lazy" width="1660" height="966" />
+          </figure>
         </article>
 
         <!-- Project 2 -->
@@ -770,23 +773,23 @@
           <div class="project-meta mono">
             <span class="project-type">ENTERPRISE WORKFLOW</span>
             <span>Internship — PT INKA (Persero)</span>
-            <span>Role: IT Intern (team project)</span>
+            <span>Role: IT Intern · 47 commits (team of 5)</span>
           </div>
           <div>
-            <h3 class="project-title">Internal Purchase Requisition (PR) Tracking System</h3>
+            <h3 class="project-title">Warehouse & Procurement System</h3>
             <p class="project-summary">
-              Team-built internal procurement system that digitizes Purchase Request and Order processing across departments. My part: mapping the procurement process, gathering requirements from users, and contributing to the Laravel build and management reports.
+              Team-built Laravel system that moves procurement from request to receipt. I built the Purchase Request and Purchase Order modules, the PR tracking page, finance views for vouchers and payment approval (PPK), a deadline countdown, and printable PR, PO, SPPH, and LPPB documents.
             </p>
             <div class="tag-row">
               <span class="tag">Laravel</span>
-              <span class="tag">Process Mapping</span>
+              <span class="tag">Blade Templates</span>
               <span class="tag">MySQL</span>
             </div>
           </div>
           <div class="project-actions">
             <button class="btn btn-primary" type="button" onclick="openCaseStudy('inka')">Read Case Study</button>
-            <span class="private-badge" title="Source code is kept in a private company repository">
-              Private repository (internal)
+            <span class="private-badge" title="Built in a shared company repository">
+              Company repository (5 contributors)
             </span>
           </div>
         </article>
@@ -968,7 +971,7 @@
             <div class="exp-company">PT INKA (Persero) • Madiun</div>
             <ul class="exp-bullets">
               <li>Mapped procurement processes across departments to find bottlenecks and manual steps.</li>
-              <li>Contributed to a team-built Purchase Request and Order Processing system (Laravel, MySQL) and prepared management dashboard reports.</li>
+              <li>Built Purchase Request and Purchase Order modules, PR tracking, finance approval views, and printable procurement documents in a 5-person Laravel team (47 commits).</li>
             </ul>
           </div>
         </div>
@@ -1086,14 +1089,14 @@
         outcome: "Looking back, I would raise text contrast on the sage background, replace placeholder text in the FAQ and Terms screens, and keep titles off busy photos. These are the first changes in my planned redesign."
       },
       inka: {
-        title: "Purchase Request & Order Processing System — PT INKA (Persero)",
-        problem: "Procurement status across departments was checked by hand, so bottlenecks were slow to spot.",
+        title: "Warehouse & Procurement System — PT INKA (Persero)",
+        problem: "Purchase requests, orders, and payment approvals moved between departments on paper and spreadsheets, so nobody could see where a request was stuck.",
         solution: [
-          "Mapped the procurement process from request submission to order handling and identified manual steps.",
-          "Gathered requirements from users in several departments and contributed to the team's Laravel and MySQL build.",
-          "Prepared management dashboard reports for operational oversight."
+          "Built the Purchase Request and Purchase Order modules in Laravel (controllers, migrations, Blade views) and a history log for stock changes.",
+          "Added a PR tracking page and a countdown that shows how long each request has before its deadline.",
+          "Created finance views for vouchers, payment approval (PPK), and approved purchase orders, plus print-ready PR, PO, SPPH, LPPB, and delivery note documents."
         ],
-        outcome: "A team-built internal system; the source code stays in a private company repository."
+        outcome: "47 commits between August and December 2023 in a 5-person team; requests can be followed from submission to goods receipt."
       }
     };
 
