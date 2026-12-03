@@ -3,1071 +3,478 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Muhamad Raihan — Front-End Developer & UI Engineering Profile" />
+  <meta name="description" content="Muhamad Raihan — Front-End Developer in Surabaya. Responsive HTML, CSS, and Bootstrap interfaces built from Figma designs." />
   <title>Muhamad Raihan — Front-End Developer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #FAF9F6;
+      --bg: #F6F5F1;
       --surface: #FFFFFF;
-      --surface-alt: #F3F2EE;
-      --text: #141416;
-      --text-muted: #57575F;
-      --line: #E4E4E7;
-      --accent: #141416;
-      --accent-inv: #FAF9F6;
-      --highlight: #C84B31;
-      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-    }
-
-    [data-theme="dark"] {
-      --bg: #0C0C0E;
-      --surface: #131316;
-      --surface-alt: #1A1A1F;
-      --text: #F4F4F5;
-      --text-muted: #9E9EA9;
-      --line: #27272D;
-      --accent: #F4F4F5;
-      --accent-inv: #0C0C0E;
-      --highlight: #E06D53;
+      --surface-alt: #EDEBE5;
+      --text: #151515;
+      --muted: #5E5E66;
+      --line: #E2E0DA;
+      --dark: #151515;
+      --green: #22A55A;
+      --radius: 10px;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-
     body {
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--text);
-      font-family: var(--font-sans);
+      font-family: var(--font);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
-      transition: background-color 0.2s ease, color 0.2s ease;
     }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
 
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
 
-    .mono {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      letter-spacing: 0.02em;
-    }
-
-    .section-border {
-      border-bottom: 1px solid var(--line);
-    }
-
-    /* Top Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: color-mix(in srgb, var(--bg) 90%, transparent);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .nav-bar {
+    /* Nav */
+    .nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 64px;
+      height: 72px;
+      border-bottom: 1px solid var(--line);
     }
-
-    .brand {
-      font-weight: 700;
-      font-size: 0.95rem;
-      text-decoration: none;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-dot {
-      width: 8px;
-      height: 8px;
-      background: var(--highlight);
-      display: inline-block;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--text-muted);
-      font-size: 0.875rem;
-      font-weight: 500;
-      transition: color 0.15s ease;
-    }
-
+    .brand { font-weight: 700; font-size: 0.9rem; letter-spacing: 0.04em; text-decoration: none; }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a { text-decoration: none; font-size: 0.9rem; color: var(--muted); transition: color 0.15s; }
     .nav-links a:hover { color: var(--text); }
+    .nav-gh { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-size: 0.9rem; font-weight: 500; }
 
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      font-family: var(--font-sans);
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 9px 16px;
-      border-radius: 4px;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 8px;
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--text);
-      cursor: pointer;
+      font: 500 0.9rem var(--font);
       text-decoration: none;
-      transition: all 0.15s ease;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
     }
-
     .btn:hover { border-color: var(--text); }
+    .btn-dark { background: var(--dark); color: #fff; border-color: var(--dark); }
+    .btn-dark:hover { background: #333; }
+    .btn:focus-visible, a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 
-    .btn-primary {
-      background: var(--accent);
-      color: var(--accent-inv);
-      border-color: var(--accent);
-    }
-
-    .btn-primary:hover { opacity: 0.88; }
-
-    /* Hero Editorial Grid */
+    /* Hero */
     .hero {
-      padding: 72px 0 64px;
-    }
-
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 48px;
       align-items: center;
-      margin-bottom: 24px;
-      color: var(--text-muted);
+      padding: 80px 0 64px;
     }
-
-    .status-pill {
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.3rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .hero p { color: var(--muted); font-size: 1.05rem; max-width: 52ch; margin-bottom: 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-side { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .avatar {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      font-size: 3rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      color: #8A877E;
+    }
+    .status {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 4px 10px;
+      padding: 6px 12px;
+      border-radius: 999px;
       border: 1px solid var(--line);
       background: var(--surface);
-      border-radius: 3px;
-      color: var(--text);
+      font-size: 0.8rem;
+      color: var(--muted);
     }
+    .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
 
-    .status-pill::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #16A34A;
-    }
+    /* Sections */
+    section { padding: 32px 0; }
+    .section-title { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 16px; }
+    .section-note { color: var(--muted); font-size: 0.85rem; margin: -10px 0 16px; }
 
-    .hero h1 {
-      font-size: clamp(2.1rem, 4.5vw, 3.35rem);
-      font-weight: 700;
-      line-height: 1.12;
-      letter-spacing: -0.03em;
-      max-width: 22ch;
-      margin-bottom: 24px;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 48px;
-      align-items: start;
-      margin-top: 32px;
-      padding-top: 32px;
-      border-top: 1px solid var(--line);
-    }
-
-    .hero-lead {
-      font-size: 1.05rem;
-      color: var(--text-muted);
-      max-width: 58ch;
-      margin-bottom: 24px;
-    }
-
-    .hero-spec-list {
-      border-left: 1px solid var(--line);
-      padding-left: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .spec-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      font-size: 0.875rem;
-      padding-bottom: 10px;
-      border-bottom: 1px dashed var(--line);
-    }
-
-    .spec-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .spec-label { color: var(--text-muted); }
-    .spec-val { font-weight: 600; text-align: right; }
-
-    /* Section Headers */
-    .section-pad { padding: 72px 0; }
-
-    .section-head {
-      display: grid;
-      grid-template-columns: 240px 1fr;
-      gap: 32px;
-      margin-bottom: 48px;
-    }
-
-    .section-index {
-      color: var(--text-muted);
-      padding-top: 6px;
-    }
-
-    .section-title {
-      font-size: 1.75rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 8px;
-    }
-
-    .section-desc {
-      color: var(--text-muted);
-      max-width: 60ch;
-      font-size: 0.95rem;
-    }
-
-    /* Project Rows (Company Profile / Case Study Table Style) */
-    .project-list {
-      border-top: 1px solid var(--line);
-    }
-
-    .project-item {
-      display: grid;
-      grid-template-columns: 240px 1fr 220px;
-      gap: 32px;
-      padding: 36px 0;
-      border-bottom: 1px solid var(--line);
-      align-items: start;
-    }
-
-    .project-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .project-type {
-      color: var(--highlight);
-      font-weight: 500;
-    }
-
-    .project-title {
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      margin-bottom: 10px;
-    }
-
-    .project-summary {
-      color: var(--text-muted);
-      font-size: 0.925rem;
-      margin-bottom: 16px;
-      max-width: 62ch;
-    }
-
-    .tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .tag {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      padding: 3px 8px;
-      background: var(--surface-alt);
-      border: 1px solid var(--line);
-      border-radius: 3px;
-      color: var(--text);
-    }
-
-    .project-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      align-items: stretch;
-    }
-
-    .private-badge {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      padding: 8px 12px;
-      background: var(--surface-alt);
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      color: var(--text-muted);
-      text-align: center;
-    }
-
-    /* Slicing Workflow Showcase */
-    .slicing-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-    }
-
-    .slicing-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      padding: 24px;
-    }
-
-    .slicing-header {
-      display: flex;
-      justify-content: space-between;
+    /* Tech stack */
+    .stack-group + .stack-group { margin-top: 14px; }
+    .stack-label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 8px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      display: inline-flex;
       align-items: center;
-      padding-bottom: 16px;
-      margin-bottom: 20px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .inspect-preview {
-      position: relative;
-      background: var(--surface-alt);
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 8px;
       border: 1px solid var(--line);
-      padding: 24px;
-      border-radius: 4px;
-    }
-
-    .mock-ui-card {
       background: var(--surface);
-      border: 1px solid var(--line);
-      padding: 16px;
-      max-width: 280px;
-      margin: 0 auto;
-      position: relative;
-    }
-
-    .mock-img {
-      aspect-ratio: 4 / 5;
-      background: repeating-linear-gradient(
-        45deg,
-        var(--surface-alt),
-        var(--surface-alt) 10px,
-        var(--line) 10px,
-        var(--line) 11px
-      );
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 12px;
-      position: relative;
-    }
-
-    /* Redline Overlay Annotations */
-    .redline-tag {
-      display: none;
-      position: absolute;
-      background: var(--highlight);
-      color: #FFFFFF;
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      padding: 2px 5px;
-      border-radius: 2px;
-      z-index: 5;
-      pointer-events: none;
-    }
-
-    .show-redlines .redline-tag { display: block; }
-    .show-redlines .mock-ui-card { outline: 1px dashed var(--highlight); }
-    .show-redlines .mock-img { outline: 1px solid var(--highlight); }
-
-    .workflow-steps {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .step-box {
-      padding: 14px 16px;
-      border-left: 2px solid var(--line);
-      background: var(--surface-alt);
-    }
-
-    .step-box.active-step { border-left-color: var(--highlight); }
-
-    .step-box h4 {
-      font-size: 0.9rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .step-box p {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-    }
-
-    /* Capabilities Matrix */
-    .matrix-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid var(--line);
-      border-left: 1px solid var(--line);
-    }
-
-    .matrix-cell {
-      padding: 24px;
-      border-right: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      background: var(--surface);
-    }
-
-    .matrix-cell h3 {
-      font-size: 0.9rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-
-    .matrix-cell ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
       font-size: 0.85rem;
-      color: var(--text-muted);
     }
+    .chip img { width: 16px; height: 16px; }
 
-    /* Experience Timeline */
-    .exp-row {
-      display: grid;
-      grid-template-columns: 240px 1fr;
-      gap: 32px;
-      padding: 28px 0;
-      border-top: 1px solid var(--line);
-    }
-
-    .exp-row:last-child { border-bottom: 1px solid var(--line); }
-
-    .exp-role {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .exp-company {
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--highlight);
-      margin-bottom: 12px;
-    }
-
-    .exp-bullets {
-      padding-left: 18px;
-      color: var(--text-muted);
-      font-size: 0.9rem;
+    /* Projects */
+    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .card {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-    }
-
-    /* Footer */
-    footer {
-      padding: 64px 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
       background: var(--surface);
+      overflow: hidden;
+      transition: border-color 0.15s, transform 0.15s;
     }
-
-    .footer-grid {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 24px;
+    .card:hover { border-color: #BDBAB2; transform: translateY(-2px); }
+    .thumb {
+      aspect-ratio: 16 / 10;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+      position: relative;
     }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+    .card-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .card-kicker { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .card h3 { font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; }
+    .card p { font-size: 0.88rem; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: 0.75rem; padding: 3px 8px; border-radius: 6px; background: var(--surface-alt); }
+    .card-links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: auto; padding-top: 6px; }
+    .link {
+      background: none;
+      border: none;
+      padding: 0;
+      font: 500 0.88rem var(--font);
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+      min-height: 32px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .link:hover { text-decoration: underline; }
+    .link-muted { color: var(--muted); font-size: 0.8rem; cursor: default; }
+    .link-muted:hover { text-decoration: none; }
 
-    /* Case Study Modal */
+    /* Drawn thumbnails */
+    .mock { position: absolute; inset: 0; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+    .mock-bar { display: flex; gap: 6px; align-items: center; }
+    .mock-bar span { width: 8px; height: 8px; border-radius: 50%; background: #CFCCC4; }
+    .mock-bar b { flex: 1; height: 10px; border-radius: 5px; background: #fff; margin-left: 8px; }
+    .mock-pills { display: flex; gap: 6px; }
+    .mock-pills i { height: 12px; width: 44px; border-radius: 6px; background: #fff; }
+    .mock-pills i:first-child { background: var(--dark); }
+    .mock-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; flex: 1; }
+    .mock-prod { background: #fff; border-radius: 6px; display: flex; flex-direction: column; overflow: hidden; }
+    .mock-prod div { flex: 1; background: linear-gradient(160deg, #D9CFC3, #BFB2A3); }
+    .mock-prod:nth-child(2) div { background: linear-gradient(160deg, #3A3633, #57504A); }
+    .mock-prod:nth-child(3) div { background: linear-gradient(160deg, #E9E4DC, #CFC7BB); }
+    .mock-prod:nth-child(4) div { background: linear-gradient(160deg, #A9755A, #7C4E37); }
+    .mock-prod p { height: 6px; margin: 6px; border-radius: 3px; background: #E2E0DA; }
+
+    .flow { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 20px; flex-wrap: wrap; }
+    .flow-step {
+      background: #fff;
+      border: 1px solid #D5D2CA;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-align: center;
+      min-width: 64px;
+    }
+    .flow-step small { display: block; font-weight: 400; color: var(--muted); font-size: 0.65rem; }
+    .flow-arrow { color: #A5A29A; font-size: 0.9rem; }
+
+    /* About / Experience / Contact */
+    .bottom { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px; padding: 48px 0 72px; border-top: 1px solid var(--line); margin-top: 32px; }
+    .bottom h2 { font-size: 1.05rem; font-weight: 600; margin-bottom: 16px; }
+    .about p { font-size: 0.9rem; color: var(--muted); }
+    .about p + p { margin-top: 10px; }
+    .timeline { list-style: none; position: relative; padding-left: 20px; }
+    .timeline::before { content: ""; position: absolute; left: 4px; top: 6px; bottom: 6px; width: 1px; background: var(--line); }
+    .timeline li { position: relative; padding-bottom: 18px; }
+    .timeline li:last-child { padding-bottom: 0; }
+    .timeline li::before { content: ""; position: absolute; left: -20px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: #BDBAB2; }
+    .timeline li:first-child::before { background: var(--dark); }
+    .tl-role { font-size: 0.9rem; font-weight: 600; }
+    .tl-meta { font-size: 0.8rem; color: var(--muted); }
+    .contact-line { font-size: 1.35rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; margin-bottom: 18px; }
+    .contact-actions { display: flex; flex-direction: column; gap: 10px; }
+    .contact-actions .btn { width: 100%; }
+    .contact-sub { display: flex; gap: 18px; margin-top: 6px; }
+
+    footer { border-top: 1px solid var(--line); padding: 20px 0 32px; font-size: 0.8rem; color: var(--muted); }
+
+    /* Case study dialog */
     dialog {
       margin: auto;
       border: 1px solid var(--line);
-      border-radius: 6px;
+      border-radius: 12px;
       background: var(--surface);
       color: var(--text);
-      max-width: 680px;
+      max-width: 640px;
       width: calc(100% - 32px);
       padding: 0;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.18);
     }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.45); }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 24px; border-bottom: 1px solid var(--line); }
+    .modal-head strong { font-size: 1rem; }
+    .modal-body { padding: 24px; display: flex; flex-direction: column; gap: 18px; font-size: 0.92rem; }
+    .modal-body h4 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 6px; }
+    .modal-body p, .modal-body ul { color: #3A3A40; }
+    .modal-body ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
 
-    dialog::backdrop {
-      background: rgba(0, 0, 0, 0.55);
-      backdrop-filter: blur(2px);
-    }
-
-    .modal-head {
-      padding: 20px 24px;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .modal-body {
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      font-size: 0.92rem;
-    }
-
-    .modal-block h4 {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      color: var(--highlight);
-      margin-bottom: 6px;
-    }
-
-    .modal-block p, .modal-block ul {
-      color: var(--text-muted);
-    }
-
-    .modal-block ul { padding-left: 18px; }
-
-
-    .project-image {
-      grid-column: 2 / 4;
-      margin-top: -8px;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      overflow: hidden;
-      background: var(--surface-alt);
-      aspect-ratio: 2 / 1;
-    }
-
-    .project-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* Responsive */
-    @media (max-width: 900px) {
-      .hero-grid,
-      .section-head,
-      .project-item,
-      .slicing-grid,
-      .exp-row {
-        grid-template-columns: 1fr;
-        gap: 20px;
-      }
-
-      .hero-spec-list {
-        border-left: none;
-        padding-left: 0;
-        border-top: 1px solid var(--line);
-        padding-top: 20px;
-      }
-
-      .matrix-grid { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; gap: 32px; padding: 56px 0 40px; }
+      .hero-side { order: -1; align-items: flex-start; flex-direction: row; }
+      .avatar { width: 88px; height: 88px; font-size: 1.6rem; }
+      .projects { grid-template-columns: 1fr; }
+      .bottom { grid-template-columns: 1fr; gap: 36px; }
       .nav-links { display: none; }
-      .project-image { grid-column: auto; margin-top: 0; }
     }
 
-    @media (max-width: 540px) {
-      .matrix-grid { grid-template-columns: 1fr; }
-    }
-
-    @media print {
-      header, .nav-actions, .project-actions, #slicing { display: none; }
-      body { background: #fff; color: #000; }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; scroll-behavior: auto !important; }
     }
   </style>
 </head>
 <body>
-
-  <!-- Navigation -->
-  <header>
-    <div class="container nav-bar">
-      <a href="#" class="brand">
-        <span class="brand-dot"></span>
-        <span>MUHAMAD RAIHAN</span>
-      </a>
-
-      <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#work">Selected Work</a>
-        <a href="#slicing">Slicing Workflow</a>
-        <a href="#capabilities">Capabilities</a>
-        <a href="#experience">Experience</a>
+  <div class="container">
+    <header class="nav">
+      <a href="#" class="brand">MUHAMAD RAIHAN</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
       </nav>
+      <a class="nav-gh" href="https://github.com/gorengan11" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        GitHub
+      </a>
+    </header>
 
-      <div class="nav-actions">
-        <button id="themeToggle" class="btn mono" type="button" aria-label="Toggle color theme">Theme</button>
-        <button onclick="window.print()" class="btn btn-primary" type="button">Save CV / PDF</button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Hero Section -->
-  <section class="hero section-border">
-    <div class="container">
-      <div class="hero-meta mono">
-        <span class="status-pill">Available for Front-End Developer Roles</span>
-        <span>Surabaya, Indonesia</span>
-        <span>B.Comp.Sc — UPN "Veteran" Jawa Timur</span>
-      </div>
-
-      <h1>Front-End Developer translating UI/UX designs into fast, operational interfaces.</h1>
-
-      <div class="hero-grid">
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
         <div>
-          <p class="hero-lead">
-            Informatics graduate (GPA 3.92) who turns Figma designs into clean, responsive, cross-browser HTML5, CSS3, and Bootstrap 5 interfaces. Currently the sole builder and maintainer of internal web tools at Dehealth Supplies, shipped through AI-assisted development on Next.js and Supabase.
-          </p>
-          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-            <a href="#work" class="btn btn-primary">Explore Selected Work ↓</a>
-            <a href="https://github.com/gorengan11" target="_blank" rel="noopener" class="btn">GitHub (@gorengan11) ↗</a>
-            <button id="copyEmailBtn" class="btn" type="button">Copy Email</button>
+          <h1 id="hero-title">Hey, I'm Raihan.<br />I turn designs into working interfaces.</h1>
+          <p>Front-end developer in Surabaya. I slice Figma designs into responsive HTML, CSS, and Bootstrap, and I build the internal tools my teams use every day.</p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-dark">View Projects</a>
+            <a href="#contact" class="btn">Get in Touch</a>
           </div>
         </div>
+        <div class="hero-side">
+          <div class="avatar" aria-hidden="true">MR</div>
+          <span class="status">Open to front-end roles</span>
+        </div>
+      </section>
 
-        <div class="hero-spec-list">
-          <div class="spec-row">
-            <span class="spec-label">Primary Stack</span>
-            <span class="spec-val">HTML5, CSS3, Bootstrap 5, Figma</span>
-          </div>
-          <div class="spec-row">
-            <span class="spec-label">AI-Assisted Builds</span>
-            <span class="spec-val">JavaScript, Next.js, Supabase</span>
-          </div>
-          <div class="spec-row">
-            <span class="spec-label">Also</span>
-            <span class="spec-val">Python, MySQL, Photoshop (basic)</span>
-          </div>
-          <div class="spec-row">
-            <span class="spec-label">Placement Readiness</span>
-            <span class="spec-val">Surabaya (Head Office)</span>
+      <section aria-labelledby="stack-title">
+        <h2 class="section-title" id="stack-title">Tech stack</h2>
+        <div class="stack-group">
+          <div class="stack-label">Hands-on</div>
+          <div class="chips">
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt="" />HTML5</span>
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" alt="" />CSS3</span>
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/bootstrap/bootstrap-original.svg" alt="" />Bootstrap 5</span>
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/figma/figma-original.svg" alt="" />Figma</span>
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/laravel/laravel-original.svg" alt="" />Laravel</span>
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/mysql/mysql-original.svg" alt="" />MySQL</span>
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="" />Python</span>
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" alt="" />Git</span>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 01. Selected Work -->
-  <section id="work" class="section-pad section-border">
-    <div class="container">
-      <div class="section-head">
-        <div class="section-index mono">01 / SELECTED WORK</div>
-        <div>
-          <h2 class="section-title">Production Systems & Interface Builds</h2>
-          <p class="section-desc">
-            A curated index of internal operational platforms, e-commerce retail interfaces, and enterprise workflow systems.
-          </p>
+        <div class="stack-group">
+          <div class="stack-label">AI-assisted builds</div>
+          <div class="chips">
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="" />JavaScript</span>
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nextjs/nextjs-original.svg" alt="" />Next.js</span>
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/supabase/supabase-original.svg" alt="" />Supabase</span>
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="" />React Native</span>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div class="project-list">
-        <!-- Project 1 -->
-        <article class="project-item">
-          <div class="project-meta mono">
-            <span class="project-type">INTERNAL WEB PLATFORM</span>
-            <span>2026 — Production</span>
-            <span>Role: Builder & Maintainer (AI-assisted)</span>
-          </div>
-          <div>
-            <h3 class="project-title">KOL & Affiliate Operations System (kol-affiliate-system)</h3>
-            <p class="project-summary">
-              Internal web app with role-based logins, used by the Dehealth affiliate team to manage creator onboarding, SPK contracts, and outbound sample logistics (Surat Barang Keluar).
-            </p>
-            <div class="tag-row">
-              <span class="tag">Next.js</span>
-              <span class="tag">Supabase</span>
-              <span class="tag">Vercel</span>
+      <section id="projects" aria-labelledby="projects-title">
+        <h2 class="section-title" id="projects-title">Featured projects</h2>
+        <div class="projects">
+          <article class="card">
+            <div class="thumb">
+              <img src="kol-dashboard.jpg" alt="KOL and Affiliate system dashboard with sidebar navigation and summary cards; business figures blurred" width="1660" height="966" loading="lazy" />
             </div>
-          </div>
-          <div class="project-actions">
-            <button class="btn btn-primary" type="button" onclick="openCaseStudy('kol')">Read Architecture Brief</button>
-            <span class="private-badge" title="Source code is kept private because it holds company workflows">Private repository (company internal)</span>
-          </div>
-          <figure class="project-image" style="aspect-ratio: 1660 / 966;">
-            <img src="kol-dashboard.jpg" alt="KOL and Affiliate system dashboard with sidebar navigation, summary cards, and KOL versus affiliate comparison table; business figures blurred" loading="lazy" width="1660" height="966" />
-          </figure>
-        </article>
-
-        <!-- Project 2 -->
-        <article class="project-item">
-          <div class="project-meta mono">
-            <span class="project-type">RETAIL E-COMMERCE UI</span>
-            <span>2026 — Showcase</span>
-            <span>Role: UI Slicing & Front-End</span>
-          </div>
-          <div>
-            <h3 class="project-title">ModaVibe — Retail Catalog & Editorial Lookbook</h3>
-            <p class="project-summary">
-              Mobile-first fashion and footwear catalog built with Bootstrap 5 and Vanilla JavaScript. Category filters synced to the URL, instant search, price sorting, Quick View modals, and a wishlist saved in the browser. Image boxes use fixed aspect ratios so the layout does not jump while photos load.
-            </p>
-            <div class="tag-row">
-              <span class="tag">HTML5</span>
-              <span class="tag">CSS3</span>
-              <span class="tag">Bootstrap 5</span>
-              <span class="tag">Vanilla JS (ES6+)</span>
-              <span class="tag">Responsive</span>
-            </div>
-          </div>
-          <div class="project-actions">
-            <button class="btn btn-primary" type="button" onclick="openCaseStudy('modavibe')">Read Slicing Notes</button>
-            <a href="https://gorengan11.github.io/modavibe-catalog/" target="_blank" rel="noopener" class="btn">Live Demo ↗</a>
-            <a href="https://github.com/gorengan11/modavibe-catalog" target="_blank" rel="noopener" class="btn">Source Code ↗</a>
-          </div>
-        </article>
-
-
-        <!-- Project: Mlaku-Mlaku -->
-        <article class="project-item">
-          <div class="project-meta mono">
-            <span class="project-type">MOBILE UI/UX & APP</span>
-            <span>2023 — 2024 · University</span>
-            <span>Role: UI Designer (solo) · Developer (team of 2)</span>
-          </div>
-          <div>
-            <h3 class="project-title">Mlaku-Mlaku — Surabaya Tourism App</h3>
-            <p class="project-summary">
-              A mobile app idea to help visitors find Surabaya's destinations, events, local guides, and virtual tours. I designed 19 screens covering onboarding, discovery, detail pages, and account settings, then implemented the core screens in React Native with a teammate.
-            </p>
-            <div class="tag-row">
-              <span class="tag">UI/UX Design</span>
-              <span class="tag">Mobile Mockup (19 screens)</span>
-              <span class="tag">React Native</span>
-              <span class="tag">Expo</span>
-            </div>
-          </div>
-          <div class="project-actions">
-            <button class="btn btn-primary" type="button" onclick="openCaseStudy('mlaku')">Read Design Notes</button>
-          </div>
-          <figure class="project-image">
-            <img src="mlaku-mockup.jpg" alt="Four Mlaku-Mlaku app screens: landing, home menu, destination list, and Balai Pemuda detail page" loading="lazy" width="1600" height="800" />
-          </figure>
-        </article>
-
-        <!-- Project 3 -->
-        <article class="project-item">
-          <div class="project-meta mono">
-            <span class="project-type">ENTERPRISE WORKFLOW</span>
-            <span>Internship — PT INKA (Persero)</span>
-            <span>Role: IT Intern · 47 commits (team of 5)</span>
-          </div>
-          <div>
-            <h3 class="project-title">Warehouse & Procurement System</h3>
-            <p class="project-summary">
-              Team-built Laravel system that moves procurement from request to receipt. I built the Purchase Request and Purchase Order modules, the PR tracking page, finance views for vouchers and payment approval (PPK), a deadline countdown, and printable PR, PO, SPPH, and LPPB documents.
-            </p>
-            <div class="tag-row">
-              <span class="tag">Laravel</span>
-              <span class="tag">Blade Templates</span>
-              <span class="tag">MySQL</span>
-            </div>
-          </div>
-          <div class="project-actions">
-            <button class="btn btn-primary" type="button" onclick="openCaseStudy('inka')">Read Case Study</button>
-            <a href="https://github.com/ncip48/warehouse-imss/commits?author=gorengan11" target="_blank" rel="noopener" class="btn">My Commits ↗</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- 02. Slicing Workflow -->
-  <section id="slicing" class="section-pad section-border">
-    <div class="container">
-      <div class="section-head">
-        <div class="section-index mono">02 / SLICING WORKFLOW</div>
-        <div>
-          <h2 class="section-title">How I Turn a Design into Code</h2>
-          <p class="section-desc">
-            The checks I run when slicing a design into HTML and CSS. AI tools speed up repetitive markup; every output is still reviewed against the design before it ships.
-          </p>
-        </div>
-      </div>
-
-      <div class="slicing-grid">
-        <!-- Interactive Redline Inspector -->
-        <div class="slicing-card" id="inspectorCard">
-          <div class="slicing-header">
-            <span class="mono">COMPONENT SPEC INSPECTOR</span>
-            <button id="toggleRedlineBtn" class="btn mono" type="button">Redlines: OFF</button>
-          </div>
-
-          <div class="inspect-preview">
-            <div class="mock-ui-card">
-              <span class="redline-tag" style="top: -10px; left: 8px;">padding: 16px | border: 1px</span>
-              <div class="mock-img">
-                <span class="mono" style="color: var(--text-muted);">4:5 ASPECT LOCKED</span>
-                <span class="redline-tag" style="bottom: 6px; right: 6px;">aspect-ratio: 4 / 5</span>
-              </div>
-              <div style="position: relative; margin-bottom: 6px;">
-                <strong style="font-size: 15px; line-height: 1.4; display: block;">Aurelia Slingback Heels</strong>
-                <span class="redline-tag" style="top: -14px; right: 0;">15px / 1.4 lh</span>
-              </div>
-              <div style="display: flex; justify-content: space-between; align-items: center; position: relative;">
-                <span class="mono" style="color: var(--text-muted);">IDR 489.000</span>
-                <span class="mono" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); font-size: 0.7rem;">Quick View</span>
-                <span class="redline-tag" style="bottom: -16px; right: 0;">min-height: 44px</span>
+            <div class="card-body">
+              <span class="card-kicker">Internal tool · 2026 · In production</span>
+              <h3>KOL & Affiliate Operations System</h3>
+              <p>Role-based web app the Dehealth affiliate team uses daily for creator onboarding, SPK contracts, sample shipments, and campaign reports.</p>
+              <div class="tags"><span class="tag">Next.js</span><span class="tag">Supabase</span><span class="tag">Vercel</span></div>
+              <div class="card-links">
+                <button class="link" type="button" onclick="openCaseStudy('kol')">Read case study ↗</button>
+                <span class="link link-muted">Private repository</span>
               </div>
             </div>
-          </div>
-          <p class="mono" style="color: var(--text-muted); margin-top: 14px;">
-            Click "Redlines" to inspect how design constraints (aspect ratios, spacing tokens, and touch targets) are enforced in CSS.
-          </p>
-        </div>
+          </article>
 
-        <!-- Engineering Control Process -->
-        <div class="slicing-card">
-          <div class="slicing-header">
-            <span class="mono">3-STEP SLICING CHECKLIST</span>
-          </div>
-
-          <div class="workflow-steps">
-            <div class="step-box active-step">
-              <h4>1. Read the Design First</h4>
-              <p>
-                Note font sizes, spacing, colors, and breakpoints (360px, 768px, 1280px) from Figma and set them as CSS variables before writing any component.
-              </p>
+          <article class="card">
+            <div class="thumb" aria-hidden="true">
+              <div class="mock">
+                <div class="mock-bar"><span></span><span></span><span></span><b></b></div>
+                <div class="mock-pills"><i></i><i></i><i></i><i></i></div>
+                <div class="mock-grid">
+                  <div class="mock-prod"><div></div><p></p></div>
+                  <div class="mock-prod"><div></div><p></p></div>
+                  <div class="mock-prod"><div></div><p></p></div>
+                  <div class="mock-prod"><div></div><p></p></div>
+                </div>
+              </div>
             </div>
-            <div class="step-box">
-              <h4>2. Build with the Bootstrap Grid</h4>
-              <p>
-                Lay out sections with semantic HTML and Bootstrap rows and columns. When AI drafts repetitive markup, I check it against the design and fix spacing, tags, and class names by hand.
-              </p>
+            <div class="card-body">
+              <span class="card-kicker">Retail web UI · 2026</span>
+              <h3>ModaVibe — Fashion Catalog</h3>
+              <p>Mobile-first catalog with URL-synced filters, instant search, Quick View, and a wishlist saved in the browser.</p>
+              <div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Bootstrap 5</span><span class="tag">JavaScript</span></div>
+              <div class="card-links">
+                <a class="link" href="https://gorengan11.github.io/modavibe-catalog/" target="_blank" rel="noopener">Live demo ↗</a>
+                <a class="link" href="https://github.com/gorengan11/modavibe-catalog" target="_blank" rel="noopener">Source ↗</a>
+                <button class="link" type="button" onclick="openCaseStudy('modavibe')">Notes ↗</button>
+              </div>
             </div>
-            <div class="step-box">
-              <h4>3. Check on Real Screen Sizes</h4>
-              <p>
-                Test at mobile, tablet, and desktop widths in Chrome and Firefox, remove extra wrapper divs, keep buttons at least 44px tall for touch, and lock image ratios so nothing jumps.
-              </p>
+          </article>
+
+          <article class="card">
+            <div class="thumb">
+              <img style="object-fit: contain; object-position: center; background: #F3F2EE;" src="mlaku-mockup.jpg" alt="Four Mlaku-Mlaku app screens: landing, home menu, destination list, and Balai Pemuda detail" width="1600" height="800" loading="lazy" />
             </div>
+            <div class="card-body">
+              <span class="card-kicker">Mobile UI/UX · 2023–2024</span>
+              <h3>Mlaku-Mlaku — Surabaya Tourism App</h3>
+              <p>19 screens designed solo for discovering Surabaya's destinations, events, and local guides; core screens built in React Native with a teammate.</p>
+              <div class="tags"><span class="tag">UI/UX Design</span><span class="tag">React Native</span><span class="tag">Expo</span></div>
+              <div class="card-links">
+                <button class="link" type="button" onclick="openCaseStudy('mlaku')">Design notes ↗</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="thumb" aria-hidden="true">
+              <div class="flow">
+                <div class="flow-step">PR<small>Request</small></div><span class="flow-arrow">→</span>
+                <div class="flow-step">PO<small>Order</small></div><span class="flow-arrow">→</span>
+                <div class="flow-step">PPK<small>Payment</small></div><span class="flow-arrow">→</span>
+                <div class="flow-step">LPPB<small>Receipt</small></div>
+              </div>
+            </div>
+            <div class="card-body">
+              <span class="card-kicker">Internship · PT INKA (Persero) · 2023</span>
+              <h3>Warehouse & Procurement System</h3>
+              <p>Built the Purchase Request and Purchase Order modules, PR tracking, finance approval views, and printable procurement documents in a 5-person team.</p>
+              <div class="tags"><span class="tag">Laravel</span><span class="tag">MySQL</span><span class="tag">Blade</span></div>
+              <div class="card-links">
+                <a class="link" href="https://github.com/ncip48/warehouse-imss/commits?author=gorengan11" target="_blank" rel="noopener">My 47 commits ↗</a>
+                <button class="link" type="button" onclick="openCaseStudy('inka')">Case study ↗</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <div class="bottom">
+        <section id="about" aria-labelledby="about-title">
+          <h2 id="about-title">About</h2>
+          <div class="about">
+            <p>Computer Science graduate from UPN "Veteran" Jawa Timur (GPA 3.92). I'm strongest at HTML, CSS, Bootstrap, and Figma, and I use AI tools to move faster on JavaScript and Next.js, then review and test everything I ship.</p>
+            <p>Before front-end work, I led a 12-person livestream team, so I care about tools that real, busy people can use without training.</p>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
+        </section>
 
-  <!-- 03. Capabilities Matrix -->
-  <section id="capabilities" class="section-pad section-border">
-    <div class="container">
-      <div class="section-head">
-        <div class="section-index mono">03 / CAPABILITIES</div>
-        <div>
-          <h2 class="section-title">Technical Stack & Tooling</h2>
-          <p class="section-desc">
-            Core technologies and workflows used to build, test, and maintain web and cross-platform interfaces.
-          </p>
-        </div>
-      </div>
+        <section aria-labelledby="exp-title">
+          <h2 id="exp-title">Experience</h2>
+          <ul class="timeline">
+            <li>
+              <div class="tl-role">KOL & Affiliate Specialist</div>
+              <div class="tl-meta">Dehealth Supplies · May 2026 – now</div>
+            </li>
+            <li>
+              <div class="tl-role">Livestreaming Operations Lead</div>
+              <div class="tl-meta">Polki Indonesia · Mar 2025 – May 2026</div>
+            </li>
+            <li>
+              <div class="tl-role">Information Technology Intern</div>
+              <div class="tl-meta">PT INKA (Persero) · Aug – Dec 2023</div>
+            </li>
+          </ul>
+        </section>
 
-      <div class="matrix-grid">
-        <div class="matrix-cell">
-          <h3>Proficient</h3>
-          <ul>
-            <li>HTML5 & Semantic Markup</li>
-            <li>CSS3, Flexbox & CSS Grid</li>
-            <li>Bootstrap 5</li>
-            <li>Responsive & Cross-Browser Layouts</li>
-          </ul>
-        </div>
-        <div class="matrix-cell">
-          <h3>AI-Assisted Development</h3>
-          <ul>
-            <li>JavaScript</li>
-            <li>Next.js</li>
-            <li>Supabase</li>
-            <li>Vercel Deployment</li>
-          </ul>
-        </div>
-        <div class="matrix-cell">
-          <h3>Design Tools</h3>
-          <ul>
-            <li>Figma</li>
-            <li>Adobe Photoshop (basic)</li>
-            <li>Canva</li>
-          </ul>
-        </div>
-        <div class="matrix-cell">
-          <h3>Data & Tools</h3>
-          <ul>
-            <li>Python (Pandas, NumPy)</li>
-            <li>MySQL</li>
-            <li>Git & GitHub</li>
-            <li>Process Mapping & Docs</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04. Experience -->
-  <section id="experience" class="section-pad section-border">
-    <div class="container">
-      <div class="section-head">
-        <div class="section-index mono">04 / EXPERIENCE</div>
-        <div>
-          <h2 class="section-title">Work & Engineering Background</h2>
-          <p class="section-desc">
-            Combining formal Informatics training with hands-on development of internal business tools and operational workflows.
-          </p>
-        </div>
-      </div>
-
-      <div>
-        <div class="exp-row">
-          <div class="mono" style="color: var(--text-muted);">May 2026 — Present</div>
-          <div>
-            <div class="exp-role">KOL & Affiliate Specialist</div>
-            <div class="exp-company">Dehealth Supplies • Surabaya</div>
-            <ul class="exp-bullets">
-              <li>Manage KOL and affiliate programs for Finega and Fineco across Shopee Affiliate and TikTok Affiliate.</li>
-              <li>Built and maintain <strong>kol-affiliate-system</strong> (Next.js, Supabase, Vercel; AI-assisted), an internal app with role-based logins for creator onboarding, SPK contracts, and sample logistics.</li>
-              <li>Designing a multi-role event management system for Marcomm, Accounting, and Warehouse as the company's sole technical maintainer.</li>
-            </ul>
+        <section id="contact" aria-labelledby="contact-title">
+          <h2 id="contact-title">Contact</h2>
+          <p class="contact-line">Let's build something people actually use.</p>
+          <div class="contact-actions">
+            <a class="btn btn-dark" href="mailto:rehansmart2003@gmail.com">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              rehansmart2003@gmail.com
+            </a>
           </div>
-        </div>
-
-        <div class="exp-row">
-          <div class="mono" style="color: var(--text-muted);">Mar 2025 — May 2026</div>
-          <div>
-            <div class="exp-role">Livestreaming Operations Lead</div>
-            <div class="exp-company">Polki Indonesia • Surabaya</div>
-            <ul class="exp-bullets">
-              <li>Led a 12-person team (8 full-time, 4 freelance) running 16-hour daily livestreams on Shopee and TikTok; promoted from Specialist within 6 months.</li>
-              <li>Tracked GMV, CTR, and AOV through dashboards and reported problem-analysis-solution findings to the General Manager and Owner.</li>
-            </ul>
+          <div class="contact-sub">
+            <a class="link" href="https://github.com/gorengan11" target="_blank" rel="noopener">GitHub ↗</a>
+            <a class="link" href="https://www.linkedin.com/in/muhamad-raihan-ramadhani-isworo-14b037203/" target="_blank" rel="noopener">LinkedIn ↗</a>
           </div>
-        </div>
-
-        <div class="exp-row">
-          <div class="mono" style="color: var(--text-muted);">Aug 2023 — Dec 2023</div>
-          <div>
-            <div class="exp-role">Information Technology Intern</div>
-            <div class="exp-company">PT INKA (Persero) • Madiun</div>
-            <ul class="exp-bullets">
-              <li>Mapped procurement processes across departments to find bottlenecks and manual steps.</li>
-              <li>Built Purchase Request and Purchase Order modules, PR tracking, finance approval views, and printable procurement documents in a 5-person Laravel team (47 commits).</li>
-            </ul>
-          </div>
-        </div>
+        </section>
       </div>
-    </div>
-  </section>
+    </main>
+  </div>
 
-  <!-- Footer -->
   <footer>
-    <div class="container footer-grid">
-      <div>
-        <div class="mono" style="color: var(--text-muted); margin-bottom: 8px;">05 / CONTACT</div>
-        <h2 style="font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px;">
-          Ready to contribute to your Front-End team.
-        </h2>
-        <p style="color: var(--text-muted); font-size: 0.9rem;">
-          Muhamad Raihan Ramadhani Isworo • Surabaya, East Java
-        </p>
-      </div>
-
-      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-        <button id="footerCopyEmail" class="btn btn-primary" type="button">Copy Email Address</button>
-        <a href="https://github.com/gorengan11" target="_blank" rel="noopener" class="btn">GitHub ↗</a>
-        <a href="https://www.linkedin.com/in/muhamad-raihan-ramadhani-isworo-14b037203/" target="_blank" rel="noopener" class="btn">LinkedIn ↗</a>
-      </div>
-    </div>
+    <div class="container">© 2026 Muhamad Raihan Ramadhani Isworo · Surabaya</div>
   </footer>
 
-  <!-- Case Study Modal -->
-  <dialog id="caseModal">
+  <dialog id="caseModal" aria-labelledby="modalTitle">
     <div class="modal-head">
-      <strong id="modalTitle" style="font-size: 1.05rem;">Project Brief</strong>
-      <button id="closeModalBtn" class="btn mono" type="button">Close [ESC]</button>
+      <strong id="modalTitle">Project</strong>
+      <button id="closeModalBtn" class="btn" type="button">Close</button>
     </div>
     <div class="modal-body" id="modalContent"></div>
   </dialog>
 
   <script>
-    // Theme Toggle
-    const themeToggle = document.getElementById("themeToggle");
-    const root = document.documentElement;
-    let savedTheme = null;
-    try { savedTheme = localStorage.getItem("portfolio_theme"); } catch {}
-
-    if (savedTheme) {
-      root.setAttribute("data-theme", savedTheme);
-    } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-      root.setAttribute("data-theme", "dark");
-    }
-
-    themeToggle.addEventListener("click", () => {
-      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      try { localStorage.setItem("portfolio_theme", next); } catch {}
-    });
-
-    // Redline Inspector Toggle
-    const toggleRedlineBtn = document.getElementById("toggleRedlineBtn");
-    const inspectorCard = document.getElementById("inspectorCard");
-    let redlinesOn = false;
-
-    toggleRedlineBtn.addEventListener("click", () => {
-      redlinesOn = !redlinesOn;
-      inspectorCard.classList.toggle("show-redlines", redlinesOn);
-      toggleRedlineBtn.textContent = redlinesOn ? "Redlines: ON" : "Redlines: OFF";
-    });
-
-    // Copy Email Helper
-    const EMAIL = "rehansmart2003@gmail.com";
-    const setupCopy = (btn) => {
-      btn.addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(EMAIL);
-          const orig = btn.textContent;
-          btn.textContent = "Copied: " + EMAIL;
-          setTimeout(() => (btn.textContent = orig), 2200);
-        } catch {
-          btn.textContent = EMAIL;
-        }
-      });
-    };
-    setupCopy(document.getElementById("copyEmailBtn"));
-    setupCopy(document.getElementById("footerCopyEmail"));
-
-    // Case Study Modal Data
     const CASE_STUDIES = {
       kol: {
-        title: "KOL & Affiliate Operations System (kol-affiliate-system)",
+        title: "KOL & Affiliate Operations System",
         problem: "SPK contracts, creator data, and sample shipments were tracked by hand across chats and spreadsheets, which caused delays and data mismatches.",
         solution: [
           "Mapped the team's workflow first: who submits, who approves, which documents come out.",
           "Built the app with Next.js, Supabase, and Vercel using AI-assisted development, with separate logins per role.",
-          "Added document generation for SPK contracts and Surat Barang Keluar (SBK), and I maintain the system myself since the company has no in-house IT team."
+          "Added document generation for SPK contracts and Surat Barang Keluar (SBK). I maintain the system myself since the company has no in-house IT team."
         ],
         outcome: "One place for creator, contract, and shipment data, replacing repeated manual formatting."
       },
       modavibe: {
-        title: "ModaVibe — Retail Catalog & Editorial Lookbook UI",
+        title: "ModaVibe — Fashion Catalog",
         problem: "Fashion catalogs need to look good on phones first, load without the layout jumping, and let shoppers filter quickly.",
         solution: [
           "Built the layout in semantic HTML5, CSS variables, and the Bootstrap 5 grid, using Bootstrap's modal, offcanvas, and toast components.",
@@ -1102,32 +509,19 @@
     const modalTitle = document.getElementById("modalTitle");
     const modalContent = document.getElementById("modalContent");
 
-    window.openCaseStudy = (key) => {
+    function openCaseStudy(key) {
       const data = CASE_STUDIES[key];
       if (!data) return;
       modalTitle.textContent = data.title;
       modalContent.innerHTML = `
-        <div class="modal-block">
-          <h4>01 / Operational Context</h4>
-          <p>${data.problem}</p>
-        </div>
-        <div class="modal-block">
-          <h4>02 / Front-End Architecture & Execution</h4>
-          <ul>${data.solution.map((item) => `<li>${item}</li>`).join("")}</ul>
-        </div>
-        <div class="modal-block">
-          <h4>03 / Outcome</h4>
-          <p>${data.outcome}</p>
-        </div>
-      `;
+        <div><h4>Problem</h4><p>${data.problem}</p></div>
+        <div><h4>What I built</h4><ul>${data.solution.map((item) => `<li>${item}</li>`).join("")}</ul></div>
+        <div><h4>Outcome</h4><p>${data.outcome}</p></div>`;
       modal.showModal();
-    };
+    }
 
     document.getElementById("closeModalBtn").addEventListener("click", () => modal.close());
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) modal.close();
-    });
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.close(); });
   </script>
 </body>
 </html>
-
