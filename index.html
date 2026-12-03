@@ -552,6 +552,24 @@
 
     .modal-block ul { padding-left: 18px; }
 
+
+    .project-image {
+      grid-column: 2 / 4;
+      margin-top: -8px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--surface-alt);
+      aspect-ratio: 2 / 1;
+    }
+
+    .project-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
     /* Responsive */
     @media (max-width: 900px) {
       .hero-grid,
@@ -572,6 +590,7 @@
 
       .matrix-grid { grid-template-columns: repeat(2, 1fr); }
       .nav-links { display: none; }
+      .project-image { grid-column: auto; margin-top: 0; }
     }
 
     @media (max-width: 540px) {
@@ -716,6 +735,34 @@
             <a href="https://gorengan11.github.io/modavibe-catalog/" target="_blank" rel="noopener" class="btn">Live Demo ↗</a>
             <a href="https://github.com/gorengan11/modavibe-catalog" target="_blank" rel="noopener" class="btn">Source Code ↗</a>
           </div>
+        </article>
+
+
+        <!-- Project: Mlaku-Mlaku -->
+        <article class="project-item">
+          <div class="project-meta mono">
+            <span class="project-type">MOBILE UI/UX & APP</span>
+            <span>2023 — 2024 · University</span>
+            <span>Role: UI Designer (solo) · Developer (team of 2)</span>
+          </div>
+          <div>
+            <h3 class="project-title">Mlaku-Mlaku — Surabaya Tourism App</h3>
+            <p class="project-summary">
+              A mobile app idea to help visitors find Surabaya's destinations, events, local guides, and virtual tours. I designed 19 screens covering onboarding, discovery, detail pages, and account settings, then implemented the core screens in React Native with a teammate.
+            </p>
+            <div class="tag-row">
+              <span class="tag">UI/UX Design</span>
+              <span class="tag">Mobile Mockup (19 screens)</span>
+              <span class="tag">React Native</span>
+              <span class="tag">Expo</span>
+            </div>
+          </div>
+          <div class="project-actions">
+            <button class="btn btn-primary" type="button" onclick="openCaseStudy('mlaku')">Read Design Notes</button>
+          </div>
+          <figure class="project-image">
+            <img src="mlaku-mockup.jpg" alt="Four Mlaku-Mlaku app screens: landing, home menu, destination list, and Balai Pemuda detail page" loading="lazy" width="1600" height="800" />
+          </figure>
         </article>
 
         <!-- Project 3 -->
@@ -1027,6 +1074,16 @@
           "Added category filters synced to the URL (the browser Back button works), instant search, price sorting, and a wishlist saved in localStorage."
         ],
         outcome: "A lightweight storefront UI with no framework, tested at 360px, 768px, and 1280px widths."
+      },
+      mlaku: {
+        title: "Mlaku-Mlaku — Surabaya Tourism App",
+        problem: "Information about Surabaya's tourist spots, events, and transport was scattered, which made the city hard to explore for visitors and even for locals.",
+        solution: [
+          "Designed 19 mobile screens (2023, solo, Interface Design course): onboarding, sign up and login, home menu, destinations, events, local guide booking, virtual tour with 360° view, wishlist, and settings.",
+          "Built a consistent visual language around Surabaya landmarks: photo-led headers, category cards, and a detail page with opening hours, ticket price, and map directions.",
+          "Implemented the home, destination list, and destination detail screens in React Native with Expo and TypeScript (2024, team of 2, Mobile Applications course)."
+        ],
+        outcome: "Looking back, I would raise text contrast on the sage background, replace placeholder text in the FAQ and Terms screens, and keep titles off busy photos. These are the first changes in my planned redesign."
       },
       inka: {
         title: "Purchase Request & Order Processing System — PT INKA (Persero)",
