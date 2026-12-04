@@ -187,6 +187,7 @@
     }
     .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .gallery figure { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    .gallery figure:first-child:nth-last-child(3) { grid-column: 1 / -1; }
     .gallery img { width: 100%; height: auto; }
     .gallery figcaption { font-size: 0.75rem; color: var(--muted); padding: 6px 8px; }
 
@@ -369,15 +370,16 @@
 
           <article class="card">
             <div class="thumb">
-              <img style="object-fit: contain; object-position: center; background: #F3F2EE;" src="mlaku-mockup.jpg" alt="Four Mlaku-Mlaku app screens: landing, home menu, destination list, and Balai Pemuda detail" width="1600" height="800" loading="lazy" />
+              <img style="object-fit: contain; object-position: center; background: #F3F2EE;" src="mlaku-2026.jpg" alt="Four redesigned Mlaku-Mlaku screens: landing, home, destination list, and Balai Pemuda detail" width="1600" height="849" loading="lazy" />
             </div>
             <div class="card-body">
-              <span class="card-kicker">Mobile UI/UX · 2023–2024</span>
+              <span class="card-kicker">Mobile UI/UX · 2023 → 2026 redesign</span>
               <h3>Mlaku-Mlaku — Surabaya Tourism App</h3>
-              <p>19 screens designed solo for discovering Surabaya's destinations, events, and local guides; core screens built in React Native with a teammate.</p>
-              <div class="tags"><span class="tag">UI/UX Design</span><span class="tag">React Native</span><span class="tag">Expo</span></div>
+              <p>Tourism app I designed in 2023, built in React Native in 2024, and redesigned in Figma in 2026 for readability, larger tap targets, and clearer actions.</p>
+              <div class="tags"><span class="tag">Figma</span><span class="tag">UI/UX Design</span><span class="tag">React Native</span></div>
               <div class="card-links">
-                <button class="link" type="button" onclick="openCaseStudy('mlaku')">Design notes ↗</button>
+                <a class="link" href="https://www.figma.com/design/HNfbksfUIqAzTuBwLsv0lv" target="_blank" rel="noopener">Figma ↗</a>
+                <button class="link" type="button" onclick="openCaseStudy('mlaku')">Before / after ↗</button>
               </div>
             </div>
           </article>
@@ -486,14 +488,20 @@
         ]
       },
       mlaku: {
-        title: "Mlaku-Mlaku — Surabaya Tourism App",
+        title: "Mlaku-Mlaku — Surabaya Tourism App (2023 → 2026)",
         problem: "Information about Surabaya's tourist spots, events, and transport was scattered, which made the city hard to explore for visitors and even for locals.",
         solution: [
           "Designed 19 mobile screens (2023, solo, Interface Design course): onboarding, sign up and login, home menu, destinations, events, local guide booking, virtual tour with 360° view, wishlist, and settings.",
           "Built a consistent visual language around Surabaya landmarks: photo-led headers, category cards, and a detail page with opening hours, ticket price, and map directions.",
           "Implemented the home, destination list, and destination detail screens in React Native with Expo and TypeScript (2024, team of 2, Mobile Applications course)."
         ],
-        outcome: "Looking back, I would raise text contrast on the sage background, replace placeholder text in the FAQ and Terms screens, and keep titles off busy photos. These are the first changes in my planned redesign."
+        outcome: "The 2026 redesign moves text off photos onto light cards, raises every tap target to at least 44px, gives each screen one primary action, turns opening hours and ticket price into scannable tiles, and replaces placeholder copy with real content. It keeps the palette and Bodoni type from my 2023 brand guide.",
+        note: "2023 screens on the left of each pair, 2026 redesign on the right.",
+        images: [
+          ["mlaku-before-after.jpg", "Home, Destination, and Detail: 2023 vs 2026"],
+          ["mlaku-2026.jpg", "2026 redesign, main flow"],
+          ["mlaku-mockup.jpg", "Original 2023 mockup"]
+        ]
       },
       inka: {
         title: "Warehouse & Procurement System — PT INKA (Persero), IMSS",
