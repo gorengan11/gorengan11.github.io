@@ -261,6 +261,22 @@
     .modal-body p, .modal-body ul { color: #3A3A40; }
     .modal-body ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
 
+    /* Lightbox */
+    .zoomable { cursor: zoom-in; }
+    #lightbox {
+      max-width: min(1200px, calc(100% - 32px));
+      width: auto;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 0;
+      overflow: visible;
+    }
+    #lightbox::backdrop { background: rgba(0, 0, 0, 0.82); }
+    #lightbox img { max-width: 100%; max-height: 82vh; width: auto; height: auto; border-radius: 8px; margin: 0 auto; background: #fff; }
+    #lightbox p { color: #fff; text-align: center; font-size: 0.85rem; margin-top: 10px; }
+    #lightboxClose { position: fixed; top: 16px; right: 16px; }
+
     @media (max-width: 860px) {
       .hero { grid-template-columns: 1fr; gap: 32px; padding: 56px 0 40px; }
       .hero-side { order: -1; align-items: flex-start; flex-direction: row; }
@@ -460,6 +476,12 @@
     <div class="modal-body" id="modalContent"></div>
   </dialog>
 
+  <dialog id="lightbox" aria-label="Image preview">
+    <button id="lightboxClose" class="btn" type="button">Close</button>
+    <img id="lightboxImg" src="" alt="" />
+    <p id="lightboxCaption"></p>
+  </dialog>
+
   <script>
     const CASE_STUDIES = {
       kol: {
@@ -534,11 +556,39 @@
         <div><h4>Problem</h4><p>${data.problem}</p></div>
         <div><h4>What I built</h4><ul>${data.solution.map((item) => `<li>${item}</li>`).join("")}</ul></div>
         <div><h4>Outcome</h4><p>${data.outcome}</p></div>
-        ${data.images ? `<div><h4>Screens</h4><p style="font-size:0.8rem;color:var(--muted);margin-bottom:10px">${data.note}</p><div class="gallery">${data.images.map(([src, cap]) => `<figure><img src="${src}" alt="${cap}" loading="lazy" /><figcaption>${cap}</figcaption></figure>`).join("")}</div></div>` : ""}`;
+        ${data.images ? `<div><h4>Screens</h4><p style="font-size:0.8rem;color:var(--muted);margin-bottom:10px">${data.note}</p><div class="gallery">${data.images.map(([src, cap]) => `<figure><img class="zoomable" src="${src}" alt="${cap}" loading="lazy" tabindex="0" /><figcaption>${cap}</figcaption></figure>`).join("")}</div></div>` : ""}`;
       modal.showModal();
     }
 
     document.getElementById("closeModalBtn").addEventListener("click", () => modal.close());
+
+    // Lightbox: click any project image to view it full size
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+
+    function openLightbox(img) {
+      lightboxImg.src = img.currentSrc || img.src;
+      lightboxImg.alt = img.alt;
+      lightboxCaption.textContent = img.alt;
+      lightbox.showModal();
+    }
+
+    document.querySelectorAll(".thumb img").forEach((img) => {
+      img.classList.add("zoomable");
+      img.tabIndex = 0;
+    });
+
+    document.addEventListener("click", (e) => {
+      const img = e.target.closest("img.zoomable");
+      if (img) openLightbox(img);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && e.target.matches && e.target.matches("img.zoomable")) openLightbox(e.target);
+    });
+    lightbox.addEventListener("click", (e) => {
+      if (e.target !== lightboxImg) lightbox.close();
+    });
     modal.addEventListener("click", (e) => { if (e.target === modal) modal.close(); });
   </script>
 </body>
