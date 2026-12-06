@@ -191,7 +191,19 @@
       .timeline li { grid-template-columns: 1fr; gap: 4px; }
       .foot { grid-template-columns: 1fr; }
     }
+    @media (max-width: 900px) {
+      .hero h1 .doodle { display: none; }
+      .step:nth-of-type(odd) { transform: rotate(-1.5deg); }
+      .step:nth-of-type(even) { transform: rotate(1.5deg); }
+      .step { padding: 36px 22px 22px; }
+      .how, .what, .projects-sec, .about { padding-top: 64px; padding-bottom: 64px; }
+      .how-head { margin-bottom: 28px; }
+      .ready { text-align: center; margin-top: 20px; font-size: 1rem; }
+    }
     @media (max-width: 560px) {
+      .hero h1 { font-size: 1.85rem; }
+      .h2 { font-size: 1.45rem; }
+      .step h3 { font-size: 1.1rem; }
       .services { grid-template-columns: 1fr; }
       .nav .btn { display: none; }
       .hero-actions .doodle { display: none; }
