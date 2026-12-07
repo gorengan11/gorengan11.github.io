@@ -377,9 +377,9 @@
           <div class="thumb"><img class="zoomable" src="modavibe-hero.jpg" alt="ModaVibe catalog homepage with editorial hero, filters, and product grid" width="1280" height="799" loading="lazy" /></div>
           <div class="card-body">
             <span class="kicker">Retail web UI · 2026</span>
-            <h3>ModaVibe — Fashion Catalog</h3>
-            <p>Mobile-first catalog with URL-synced filters, instant search, Quick View, and a wishlist saved in the browser.</p>
-            <div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Bootstrap 5</span><span class="tag">JavaScript</span></div>
+            <h3>ModaVibe — Demo Shoe &amp; Bag Store</h3>
+            <p>Mobile-first online store: catalog filters, product page with size and color selection, cart with promo codes, wishlist, and a store finder.</p>
+            <div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Bootstrap 5</span><span class="tag">JavaScript</span><span class="tag">AI-assisted JS</span></div>
             <div class="links">
               <a class="link" href="https://gorengan11.github.io/modavibe-catalog/" target="_blank" rel="noopener">Live demo ↗</a>
               <a class="link" href="https://github.com/gorengan11/modavibe-catalog" target="_blank" rel="noopener">Source ↗</a>
@@ -508,14 +508,17 @@
         outcome: "One place for creator, contract, and shipment data, replacing repeated manual formatting."
       },
       modavibe: {
-        title: "ModaVibe — Fashion Catalog",
-        problem: "Fashion catalogs need to look good on phones first, load without the layout jumping, and let shoppers filter quickly.",
+        title: "ModaVibe — Demo Shoe & Bag Store",
+        problem: "Shoe and bag shoppers mostly browse on phones, need to pick a color and size before buying, and often want to try products in a physical store first.",
         solution: [
-          "Built the layout in semantic HTML5, CSS variables, and the Bootstrap 5 grid, using Bootstrap's modal, offcanvas, and toast components.",
-          "Locked product images to a 4:5 ratio with a loading placeholder so cards keep their size while photos load.",
-          "Added category filters synced to the URL (the browser Back button works), instant search, price sorting, and a wishlist saved in localStorage."
+          "Process: listed the pages a retail shopper needs (catalog, product, cart, wishlist, store finder), sketched the mobile layout first, then built each page with semantic HTML, CSS variables, and the Bootstrap 5 grid.",
+          "Catalog with category filters saved in the URL (the Back button works), instant search, sorting by price or biggest discount, and copyable promo codes.",
+          "Product page with a photo gallery, required color and size selection, quantity limited by stock, a size guide, and sold-out and not-found states.",
+          "Cart on every page with quantity controls, promo codes (percentage, fixed amount, free shipping) that check a minimum spend, and a progress bar toward free shipping. All price math lives in one function so it is easy to check.",
+          "Store finder that searches by city or mall, filters stores open right now from their opening hours, and links to Google Maps.",
+          "Shared navbar, footer, and cart are rendered from one script instead of being copied into four pages. Plain JavaScript built with AI assistance; I reviewed every function and can walk through it."
         ],
-        outcome: "A lightweight storefront UI with no framework, tested at 360px, 768px, and 1280px widths.",
+        outcome: "A lightweight storefront with no framework or build step, tested at 375px and 1280px widths with automated checks for filters, cart math, and promo rules.",
         note: "Screens from the live demo.",
         images: [
           ["modavibe-hero.jpg", "Homepage and catalog filters"],
